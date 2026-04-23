@@ -4,5 +4,7 @@
 
 :8080 {
 	root * /app
-	php_server
+	route {
+		php_server
+	}
 }
