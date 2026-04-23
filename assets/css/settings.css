@@ -1,0 +1,747 @@
+/* ========== Страница настроек ========== */
+.settings-main {
+    padding: 40px 0 64px;
+    background: var(--bg);
+    min-height: calc(100vh - 73px);
+}
+
+.settings-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.settings-header h1 {
+    margin: 0 0 8px;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.settings-subtitle {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--muted);
+}
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.settings-section {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.section-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.section-header svg {
+    color: var(--accent);
+}
+
+/* ========== Элементы настроек ========== */
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.setting-item:last-child {
+    border-bottom: none;
+}
+
+.setting-info {
+    flex: 1;
+    padding-right: 24px;
+}
+
+.setting-label {
+    display: block;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+}
+
+.setting-description {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0;
+}
+
+.setting-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ========== Переключатель темы ========== */
+.theme-selector {
+    display: flex;
+    gap: 8px;
+}
+
+.theme-btn {
+    width: 44px;
+    height: 44px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    background: var(--white);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--text);
+}
+
+.theme-btn:hover {
+    border-color: var(--accent);
+}
+
+.theme-btn.active {
+    border-color: var(--accent);
+    background: rgba(134, 211, 212, 0.1);
+    color: var(--accent);
+}
+
+/* ========== Переключатель размера ========== */
+.button-size-selector,
+.font-size-selector {
+    display: flex;
+    gap: 8px;
+}
+
+.size-btn {
+    padding: 10px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    background: var(--white);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--text);
+}
+
+.size-btn:hover {
+    border-color: var(--accent);
+}
+
+.size-btn.active {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #1a1a1a;
+}
+
+/* ========== Переключатель (Toggle) ========== */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 28px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.3s;
+    border-radius: 28px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background-color: var(--accent);
+}
+
+.toggle-switch input:checked + .toggle-slider:before {
+    transform: translateX(24px);
+}
+
+.toggle-switch input:focus + .toggle-slider {
+    box-shadow: 0 0 0 3px rgba(134, 211, 212, 0.3);
+}
+
+/* ========== Действия ========== */
+.settings-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+}
+
+.settings-actions .button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.save-status {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-left: 12px;
+}
+
+.save-status.success {
+    color: #27ae60;
+}
+
+.save-status.error {
+    color: #e74c3c;
+}
+
+/* ========== Кнопки ========== */
+.button.danger {
+    background: #e74c3c;
+    border-color: #e74c3c;
+    color: #ffffff;
+}
+
+.button.danger:hover {
+    background: #c0392b;
+}
+
+/* ========== Темы ========== */
+[data-theme="dark"] {
+    --bg: #121218;
+    --text: #f8f5f0;
+    --muted: #a8a8a8;
+    --line: #3a3a4a;
+    --white: #1e1e2a;
+    --canvas-bg: #1a1a24;
+}
+
+[data-theme="dark"] .settings-section,
+[data-theme="dark"] .settings-actions {
+    background: var(--white);
+    border-color: var(--line);
+}
+
+[data-theme="dark"] .setting-item {
+    border-bottom-color: rgba(58, 58, 74, 0.3);
+}
+
+[data-theme="dark"] .size-btn,
+[data-theme="dark"] .theme-btn {
+    background: var(--white);
+    border-color: var(--line);
+    color: var(--text);
+    transition: all 0.2s ease;
+}
+
+[data-theme="dark"] .grid-overlay {
+    background-image: 
+        linear-gradient(to right, rgba(255,255,255,0.1) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.1) 1px, transparent 1px);
+}
+
+/* ========== Специфические правила для карточек в тёмной теме ========== */
+[data-theme="dark"] .cards-main .card-item {
+    background: linear-gradient(
+        180deg,
+        rgba(30, 30, 42, 0.98),
+        rgba(18, 18, 24, 0.92)
+    );
+    border: 1px solid rgba(58, 58, 74, 0.4);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25), 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+[data-theme="dark"] .cards-main .card-item:hover {
+    background: linear-gradient(
+        180deg,
+        rgba(35, 35, 50, 0.98),
+        rgba(22, 22, 30, 0.95)
+    );
+    border-color: rgba(134, 211, 212, 0.6);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
+}
+
+[data-theme="dark"] .cards-main .card-thumbnail {
+    border-bottom: 1px solid rgba(58, 58, 74, 0.3);
+    background: linear-gradient(180deg, rgba(18, 18, 24, 0.9), rgba(15, 15, 20, 0.95));
+}
+
+[data-theme="dark"] .cards-main .thumbnail-overlay {
+    background: linear-gradient(to bottom, rgba(0,0,0,0.00) 50%, rgba(0,0,0,0.25));
+    opacity: 0.7;
+}
+
+[data-theme="dark"] .cards-main .reviews-badge {
+    background: rgba(232, 111, 88, 0.9);
+    box-shadow: 0 2px 8px rgba(232, 111, 88, 0.4);
+}
+
+[data-theme="dark"] .cards-main .card-title {
+    color: var(--text);
+}
+
+[data-theme="dark"] .cards-main .card-description {
+    color: #a8a8a8;
+}
+
+[data-theme="dark"] .cards-main .card-status {
+    background: rgba(30, 30, 42, 0.9);
+    border-color: rgba(58, 58, 74, 0.5);
+    color: var(--text);
+}
+
+[data-theme="dark"] .cards-main .status-active {
+    background: rgba(134, 211, 212, 0.2);
+    border-color: rgba(134, 211, 212, 0.5);
+    color: #b8e0e0;
+}
+
+[data-theme="dark"] .cards-main .status-active::before {
+    background: #86d3d4;
+}
+
+[data-theme="dark"] .cards-main .status-archived {
+    background: rgba(155, 155, 155, 0.15);
+    border-color: rgba(155, 155, 155, 0.3);
+    color: #a0a0a0;
+}
+
+[data-theme="dark"] .cards-main .status-archived::before {
+    background: #9b9b9b;
+}
+
+[data-theme="dark"] .cards-main .meta-item {
+    color: #e0e0e0;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+    background: rgba(128, 128, 128, 0.15);
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+[data-theme="dark"] .button.primary {
+    background: #2a5a5a;
+    color: #ffffff;
+    border-color: #2a5a5a;
+}
+
+[data-theme="dark"] .button.primary:hover {
+    background: #3a6a6a;
+    border-color: #3a6a6a;
+}
+
+[data-theme="dark"] .button.secondary {
+    background: var(--white);
+    color: var(--text);
+    border-color: var(--line);
+}
+
+[data-theme="dark"] .button.secondary:hover {
+    background: rgba(35, 35, 50, 0.9);
+    border-color: rgba(134, 211, 212, 0.5);
+}
+
+[data-theme="dark"] .card-link {
+    background: #2a5a5a;
+    color: #ffffff;
+    border-color: #2a5a5a;
+}
+
+[data-theme="dark"] .card-link:hover {
+    background: #3a6a6a;
+    border-color: #3a6a6a;
+}
+
+/* ========== Правила для страницы повторений ========== */
+[data-theme="dark"] .tests-kpi {
+    background: var(--white);
+    border-color: var(--line);
+}
+
+[data-theme="dark"] .tests-kpi-value {
+    color: var(--text);
+}
+
+[data-theme="dark"] .tests-kpi-label {
+    color: var(--muted);
+}
+
+[data-theme="dark"] .tests-search {
+    background: var(--white);
+    border-color: var(--line);
+    color: var(--text);
+}
+
+[data-theme="dark"] .tests-search:focus {
+    border-color: var(--accent);
+}
+
+[data-theme="dark"] .tests-sidebar {
+    background: var(--white);
+    border-color: var(--line);
+}
+
+[data-theme="dark"] .sidebar-title {
+    color: var(--text);
+}
+
+[data-theme="dark"] .sidebar-hint {
+    color: var(--muted);
+}
+
+[data-theme="dark"] .chip {
+    border-color: rgba(68, 68, 102, 0.4);
+    background: rgba(30, 30, 42, 0.8);
+    color: var(--text);
+}
+
+[data-theme="dark"] .chip:hover {
+    background: rgba(35, 35, 50, 0.9);
+}
+
+/* ========== Дополнительные правила для повторений ========== */
+[data-theme="dark"] .test-item {
+    background: rgba(30, 30, 42, 0.8);
+    border-color: rgba(68, 68, 102, 0.4);
+    color: var(--text);
+}
+
+[data-theme="dark"] .test-item:hover {
+    border-color: rgba(134, 211, 212, 0.6);
+}
+
+[data-theme="dark"] .test-item.is-active {
+    border-color: rgba(134, 211, 212, 0.9);
+    background: rgba(134, 211, 212, 0.15);
+}
+
+[data-theme="dark"] .test-item.is-overdue {
+    border-color: rgba(232, 111, 88, 0.6);
+    background: rgba(232, 111, 88, 0.1);
+}
+
+[data-theme="dark"] .test-topic {
+    color: var(--muted);
+}
+
+[data-theme="dark"] .test-due {
+    color: #86d3d4;
+}
+
+[data-theme="dark"] .test-item.is-overdue .test-due {
+    color: #e86f58;
+}
+
+[data-theme="dark"] .test-title {
+    color: var(--text);
+}
+
+[data-theme="dark"] .test-meta {
+    color: var(--muted);
+}
+
+[data-theme="dark"] .cards-main .action-btn {
+    background: rgba(30, 30, 42, 0.8);
+    border: 1px solid rgba(58, 58, 74, 0.4);
+    color: var(--text);
+    transition: all 0.2s ease;
+}
+
+[data-theme="dark"] .cards-main .thumbnail-image {
+    filter: brightness(0.9) contrast(1.05) saturate(0.95);
+}
+
+[data-theme="dark"] .cards-main .card-item:hover .thumbnail-image {
+    filter: brightness(1.0) contrast(1.1) saturate(1.0);
+}
+
+[data-theme="dark"] .nav-toggle-label:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .burger-line {
+    background-color: var(--text);
+}
+
+/* ========== Размеры кнопок ========== */
+[data-button-size="small"] .button {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    min-height: 36px;
+}
+
+[data-button-size="medium"] .button {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    min-height: 44px;
+}
+
+[data-button-size="large"] .button {
+    padding: 14px 28px;
+    font-size: 1.05rem;
+    min-height: 52px;
+}
+
+/* ========== Размеры шрифта ========== */
+[data-font-size="small"] {
+    font-size: 14px;
+}
+
+[data-font-size="medium"] {
+    font-size: 16px;
+}
+
+[data-font-size="large"] {
+    font-size: 18px;
+}
+
+/* ========== Адаптивность ========== */
+@media (max-width: 1024px) {
+    .settings-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .setting-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .setting-control {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .settings-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .settings-actions .button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .settings-header h1 {
+        font-size: 1.75rem;
+    }
+
+    .theme-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    .size-btn {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+    }
+
+    .toggle-switch {
+        width: 48px;
+        height: 26px;
+    }
+
+    .toggle-slider:before {
+        height: 20px;
+        width: 20px;
+    }
+}
+.settings-hint {
+    text-align: center;
+    padding: 16px;
+    background: rgba(39, 174, 96, 0.1);
+    border: 1px solid rgba(39, 174, 96, 0.3);
+    border-radius: 12px;
+    color: #27ae60;
+    font-size: 0.95rem;
+    margin-top: 24px;
+}
+
+.settings-hint p {
+    margin: 0;
+}
+/* ========== Уведомление о сохранении ========== */
+.save-notification {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    background: #27ae60;
+    color: #ffffff;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    box-shadow: 0 4px 16px rgba(39, 174, 96, 0.4);
+    z-index: 2000;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.save-notification.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.save-notification svg {
+    flex-shrink: 0;
+}
+
+/* ========== Убираем кнопку сохранения из видимости (опционально) ========== */
+.settings-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    margin-top: 24px;
+}
+
+[data-theme="dark"] .site-header,
+[data-theme="dark"] .page {
+    background: var(--bg);
+    border-color: var(--line);
+}
+
+[data-theme="dark"] .nav-link {
+    color: var(--text);
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+    background: var(--white);
+    border-color: var(--line);
+    color: var(--text);
+}
+
+/* ========== Глобальные размеры кнопок ========== */
+[data-button-size="small"] .button {
+    padding: 8px 16px !important;
+    font-size: 0.85rem !important;
+    min-height: 36px !important;
+}
+
+[data-button-size="medium"] .button {
+    padding: 10px 20px !important;
+    font-size: 0.95rem !important;
+    min-height: 44px !important;
+}
+
+[data-button-size="large"] .button {
+    padding: 14px 28px !important;
+    font-size: 1.05rem !important;
+    min-height: 52px !important;
+}
+
+/* ========== Глобальные размеры шрифта ========== */
+[data-font-size="small"] {
+    font-size: 14px !important;
+}
+
+[data-font-size="medium"] {
+    font-size: 16px !important;
+}
+
+[data-font-size="large"] {
+    font-size: 18px !important;
+}
+
+[data-font-size="small"] p,
+[data-font-size="small"] span,
+[data-font-size="small"] a,
+[data-font-size="small"] li {
+    font-size: 0.9em;
+}
+
+[data-font-size="large"] p,
+[data-font-size="large"] span,
+[data-font-size="large"] a,
+[data-font-size="large"] li {
+    font-size: 1.1em;
+}
+
+/* ========== Уведомление о сохранении ========== */
+.save-notification {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    background: #27ae60;
+    color: #ffffff;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    box-shadow: 0 4px 16px rgba(39, 174, 96, 0.4);
+    z-index: 2000;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.save-notification.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.save-notification svg {
+    flex-shrink: 0;
+}

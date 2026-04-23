@@ -1,0 +1,283 @@
+/* CSS стили для статистики тестов */
+/* Базовый стиль статуса */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    min-width: auto;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+
+/* Новая карта */
+.status-badge.status-new {
+    background-color: #eef2f6;
+    color: #475569;
+    border: 1px solid #d6dee8;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+/* В процессе обучения */
+.status-badge.status-learning {
+    background-color: #ffe3c2;
+    color: #8a4b14;
+    border: 1px solid #f9c58d;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+/* Выучено */
+.status-badge.status-learned {
+    background-color: #d9fbe5;
+    color: #166534;
+    border: 1px solid #a7f3c6;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+
+
+
+/* Шкала точности */
+.accuracy-bar {
+    position: relative;
+    height: 28px;
+    background-color: #f1f5f9;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e2e8f0;
+}
+
+.accuracy-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #86d3d4 0%, #86d3d4 100%);
+    border-radius: 3px;
+}
+
+.accuracy-text {
+    position: relative;
+    z-index: 2;
+    font-weight: 600;
+    font-size: 12px;
+    color: #1e293b;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+}
+
+/* Цветовые градиенты для точности */
+.accuracy-bar[data-accuracy="low"] .accuracy-fill {
+    background: linear-gradient(90deg, #fca5a5 0%, #fca5a5 100%);
+}
+
+.accuracy-bar[data-accuracy="medium"] .accuracy-fill {
+    background: linear-gradient(90deg, #fcd34d 0%, #fcd34d 100%);
+}
+
+.accuracy-bar[data-accuracy="high"] .accuracy-fill {
+    background: linear-gradient(90deg, #86d3d4 0%, #86d3d4 100%);
+}
+
+/* Таблица статистики */
+.maps-stats-table tbody tr {
+    border-bottom: 1px solid #e2e8f0;
+    transition: background-color 0.2s ease;
+}
+
+.maps-stats-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.maps-stats-table td:last-child {
+    text-align: center;
+}
+
+/* Ячейка названия карты */
+.map-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.map-name {
+    font-weight: 500;
+    color: #1e293b;
+    word-break: break-word;
+}
+
+
+
+/* Для тёмной темы (если используется) */
+@media (prefers-color-scheme: dark) {
+    .status-badge.status-new {
+        background-color: #334155;
+        color: #e2e8f0;
+        border-color: #475569;
+    }
+
+    .status-badge.status-learning {
+        background-color: #92400e;
+        color: #fef3c7;
+        border-color: #b45309;
+    }
+
+    .status-badge.status-learned {
+        background-color: #166534;
+        color: #d1fae5;
+        border-color: #10b981;
+    }
+
+    .accuracy-bar {
+        background-color: #334155;
+        border-color: #475569;
+    }
+
+    .accuracy-text {
+        color: #f1f5f9;
+    }
+
+    .maps-stats-table tbody tr:hover {
+        background-color: #1e293b;
+    }
+
+    .map-name {
+        color: #f1f5f9;
+    }
+}
+
+/* Анимация при загрузке графиков */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stat-card {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.chart-card {
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* Легенда графиков */
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #475569;
+}
+
+.legend-color {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+/* Иконки KPI */
+.stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+}
+
+.stat-icon-cards {
+    background-color: #dbeafe;
+    color: #0369a1;
+}
+
+.stat-icon-reviews {
+    background-color: #ddd6fe;
+    color: #7c3aed;
+}
+
+.stat-icon-accuracy {
+    background-color: #d1fae5;
+    color: #047857;
+}
+
+.stat-icon-streak {
+    background-color: #fed7aa;
+    color: #d97706;
+}
+
+.stat-icon-time {
+    background-color: #fce7f3;
+    color: #be185d;
+}
+
+.stat-icon-learned {
+    background-color: #c7d2fe;
+    color: #4f46e5;
+}
+
+
+/* Переключатель периода для тренда */
+.chart-period-toggle {
+    display: flex;
+    gap: 8px;
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 4px;
+    border: 1px solid #e2e8f0;
+}
+
+.period-btn {
+    padding: 6px 16px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.period-btn:hover {
+    background: rgba(255, 255, 255, 0.8);
+    color: #475569;
+}
+
+.period-btn.active {
+    background: #86d3d4;
+    color: white;
+    box-shadow: 0 2px 4px rgba(134, 211, 212, 0.3);
+    transform: translateY(-1px);
+}
+
+.period-btn.active:hover {
+    background: #7bc4c5;
+}
+
+/* Период в заголовке тренда */
+#trendPeriodText {
+    font-size: 14px;
+    font-weight: 400;
+    color: #64748b;
+    margin-left: 8px;
+}
