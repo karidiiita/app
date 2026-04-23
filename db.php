@@ -3,14 +3,33 @@ declare(strict_types=1);
 
 /**
  * Функция для подключения к базе данных PostgreSQL
+ *
+ * Использует переменную окружения DATABASE_URL (если задана Railway),
+ * иначе собирает DSN из отдельных переменных PGHOST, PGPORT, PGDATABASE,
+ * PGUSER, PGPASSWORD.
  */
 function getDBConnection(): PDO
 {
-    $host = 'localhost';
-    $port = '5432';
-    $db   = 'mindflow';
-    $user = 'postgres';
-    $pass = '1111'; // ЗАМЕНИТЕ НА ВАШ ПАРОЛЬ
+    $databaseUrl = getenv('DATABASE_URL');
+
+    if ($databaseUrl !== false && $databaseUrl !== '') {
+        // Parse the DATABASE_URL provided by Railway, e.g.:
+        // postgresql://user:password@host:port/dbname
+        $parts = parse_url($databaseUrl);
+
+        $host = $parts['host'] ?? 'localhost';
+        $port = isset($parts['port']) ? (string)$parts['port'] : '5432';
+        $db   = isset($parts['path']) ? ltrim($parts['path'], '/') : '';
+        $user = $parts['user'] ?? '';
+        $pass = $parts['pass'] ?? '';
+    } else {
+        // Fall back to individual PG* environment variables
+        $host = getenv('PGHOST')     ?: 'localhost';
+        $port = getenv('PGPORT')     ?: '5432';
+        $db   = getenv('PGDATABASE') ?: '';
+        $user = getenv('PGUSER')     ?: '';
+        $pass = getenv('PGPASSWORD') ?: '';
+    }
 
     $dsn = "pgsql:host=$host;port=$port;dbname=$db";
 
